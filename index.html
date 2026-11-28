@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-POP: The Global Sound & Visual Wave</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts (Pretendard & Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              pink: '#ff2d78',
+              purple: '#9333ea',
+              cyan: '#06b6d4',
+              violet: '#6366f1',
+              dark: '#08090d',
+              card: 'rgba(18, 20, 29, 0.75)'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 커스텀 글래스 및 그라데이션 */
+    .glass-nav {
+      background: rgba(8, 9, 13, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: rgba(22, 26, 38, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 45, 120, 0.35);
+      box-shadow: 0 15px 35px -10px rgba(255, 45, 120, 0.15);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #ff2d78 0%, #c084fc 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans selection:bg-brand-pink selection:text-white relative overflow-x-hidden min-h-screen">
+
+  <!-- 다이내믹 앰비언트 배경 조명 -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-gradient-to-b from-brand-pink/20 via-brand-purple/15 to-transparent blur-[120px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-10 right-0 w-[500px] h-[400px] bg-brand-cyan/10 blur-[130px] pointer-events-none -z-10"></div>
+
+  <!-- 헤더 & 내비게이션 -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-white/5 transition-all">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- 위키미디어 대한민국 국기 배지 -->
+        <div class="relative w-9 h-6 overflow-hidden rounded border border-white/20 shadow-md flex-shrink-0 group-hover:scale-105 transition-transform" title="대한민국 (Republic of Korea)">
+          <img src="flag_kr.svg" alt="대한민국 국기 (태극기)" class="w-full h-full object-cover" />
+        </div>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-white flex items-center gap-1.5">
+          K·<span class="text-gradient">POP</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-sans font-medium border border-white/10 hidden sm:inline-block">대한민국 대중음악</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-brand-pink transition-colors">소개</a>
+        <a href="#wiki" class="hover:text-brand-pink transition-colors">위키 아카이브</a>
+        <a href="#news" class="hover:text-brand-pink transition-colors flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-pink animate-ping"></span>
+          최신 뉴스
+        </a>
+        <a href="#generations" class="hover:text-brand-pink transition-colors">세대별 역사</a>
+        <a href="#curation" class="hover:text-brand-pink transition-colors">추천 플레이</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#news" class="relative group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-brand-pink/15 text-pink-300 hover:bg-brand-pink/25 border border-brand-pink/30 transition-all">
+          <i data-lucide="newspaper" class="w-3.5 h-3.5 text-brand-pink"></i>
+          <span>K-컬처 소식</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section id="about" class="relative pt-20 pb-16 md:pt-28 md:pb-24 max-w-7xl mx-auto px-6 text-center">
+    <!-- 국기 연계 상단 뱃지 -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-200 backdrop-blur-md mb-8">
+      <img src="flag_kr.svg" alt="태극기" class="w-4 h-3 rounded-sm shadow-sm" />
+      <span>Korean Popular Music</span>
+      <span class="text-white/30">•</span>
+      <span class="text-brand-pink">Global Sound & Cultural Wave</span>
+    </div>
+
+    <!-- 메인 타이틀 -->
+    <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.08] mb-8">
+      대한민국을 넘어 세계로,<br>
+      <span class="text-gradient">K-POP</span>의 찬란한 진화
+    </h1>
+
+    <p class="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-slate-300 font-light leading-relaxed mb-10">
+      서태지와 아이들부터 BTS, 블랙핑크, 그리고 5세대 글로벌 아이콘까지.<br class="hidden sm:inline" />
+      서구 팝 사운드와 동양적 퍼포먼스, 체계적 시스템과 팬덤 문화가 빚어낸 한국 대중음악의 모든 것을 살펴보세요.
+    </p>
+
+    <!-- 액션 버튼 -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#news" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-brand-pink via-purple-600 to-brand-cyan text-white shadow-lg shadow-brand-pink/25 hover:opacity-95 hover:scale-[1.02] active:scale-[0.98] transition-all">
+        <i data-lucide="sparkles" class="w-4 h-4 fill-white"></i>
+        <span>실시간 K-POP 최신 동향 보기</span>
+      </a>
+      <a href="#wiki" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all">
+        <i data-lucide="book-open" class="w-4 h-4 text-slate-400"></i>
+        <span>백과사전 심층 분석 읽기</span>
+      </a>
+    </div>
+
+    <!-- 하이라이트 지표 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-10 border-t border-white/5 text-left">
+      <div class="p-4">
+        <div class="font-display font-black text-3xl md:text-4xl text-white mb-1">100B+</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Worldwide Streams</div>
+      </div>
+      <div class="p-4">
+        <div class="font-display font-black text-3xl md:text-4xl text-white mb-1">150M+</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Global Fandom Community</div>
+      </div>
+      <div class="p-4">
+        <div class="font-display font-black text-3xl md:text-4xl text-white mb-1">#1</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Billboard Hot 100 & 200</div>
+      </div>
+      <div class="p-4">
+        <div class="font-display font-black text-3xl md:text-4xl text-white mb-1">5th Gen</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Borderless & AI Era</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 최신 K-POP 뉴스 섹션 (검색 및 반영) -->
+  <section id="news" class="py-20 max-w-7xl mx-auto px-6 border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-pink mb-2">
+          <i data-lucide="radio" class="w-4 h-4 text-brand-pink animate-pulse"></i>
+          Latest Pulse & News
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          최신 K-POP 주요 뉴스 & 글로벌 이슈
+        </h2>
+        <p class="mt-2 text-slate-400 text-sm sm:text-base">
+          세계 페스티벌 헤드라이너부터 기후행동 팬덤, 글로벌 영화 제작까지 생생한 현장 소식
+        </p>
+      </div>
+      <div class="text-xs text-slate-500 flex items-center gap-2">
+        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+        <span>실시간 언론 보도 기반 큐레이션</span>
+      </div>
+    </div>
+
+    <!-- 뉴스 그리드 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- 뉴스 1 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-pink/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-400 border border-pink-500/20 font-medium">글로벌 페스티벌</span>
+            <span>동아일보</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-brand-pink transition-colors leading-snug mb-3">
+            엔하이픈(ENHYPEN), 스페인 대형 음악축제 '매드 쿨(Mad Cool)' 헤드라이너 출격… K-팝 그룹 최초
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            유럽의 유서 깊은 록/팝 축제 메인 스테이지를 장식하며 아시아를 넘어 유럽 록 페스티벌 무대까지 장악한 K-POP의 파급력을 입증했습니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="globe-2" class="w-3.5 h-3.5 text-brand-cyan"></i> 유럽 페스티벌 개척</span>
+          <span class="text-brand-pink font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+      <!-- 뉴스 2 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-purple/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">팬덤 선한 영향력</span>
+            <span>SBS 뉴스</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-brand-purple transition-colors leading-snug mb-3">
+            K-POP 팬 기후행동 단체 '케이팝포플래닛', SBS 기후환경대상 '대상' 영예
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            단순 소비자를 넘어 플라스틱 앨범 개선, 엔터사 탄소 배출 저감 캠페인을 주도하는 팬덤의 성숙한 사회적 연대가 큰 주목을 받았습니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-purple-400"></i> 기후 행동 & 연대</span>
+          <span class="text-purple-400 font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+      <!-- 뉴스 3 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-cyan/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-medium">할리우드 & 글로벌 미디어</span>
+            <span>금강일보</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-brand-cyan transition-colors leading-snug mb-3">
+            BTS부터 세븐틴·엔하이픈까지… 할리우드 K-POP 영화 프로젝트에 대거 출격
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            미국 메이저 스튜디오들이 K-POP의 독창적인 성장 서사와 백스테이지를 다룬 장편 프로젝트를 연달아 기획하며 영화계 블루칩으로 급부상했습니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="film" class="w-3.5 h-3.5 text-brand-cyan"></i> 할리우드 시네마</span>
+          <span class="text-brand-cyan font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+      <!-- 뉴스 4 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-pink/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-400 border border-pink-500/20 font-medium">라틴아메리카 진출</span>
+            <span>스포츠경향</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-brand-pink transition-colors leading-snug mb-3">
+            트와이스 지효, 칠레 '비냐 델 마르(Viña del Mar)' 페스티벌 초청… 솔로 아티스트 최초
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            남미 최대 규모이자 유서 깊은 라틴 음악 축제에 K-POP 여성 솔로로서는 처음으로 공식 초청받아 독보적 가창력과 존재감을 과시합니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="flame" class="w-3.5 h-3.5 text-pink-400"></i> 남미 대륙 열풍</span>
+          <span class="text-brand-pink font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+      <!-- 뉴스 5 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-violet-500/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">신기술 융합</span>
+            <span>국제뉴스 / 충청뉴스</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-violet-400 transition-colors leading-snug mb-3">
+            AI 보컬 아이돌 데뷔 & 차세대 IoT 무선 응원봉 개방형 프로토콜 'MLML' 개발
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            인공지능 가상 아티스트와 함께 공연장에서 관객과 아티스트를 하나로 잇는 응원봉 무선 제어 기술 표준화 등 테크놀로지 혁신이 계속되고 있습니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="cpu" class="w-3.5 h-3.5 text-violet-400"></i> AI & IoT 테크</span>
+          <span class="text-violet-400 font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+      <!-- 뉴스 6 -->
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/40 transition-all duration-300 group">
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">글로벌 트렌드 분석</span>
+            <span>파이낸셜뉴스 / 멜론</span>
+          </div>
+          <h3 class="font-bold text-lg text-white group-hover:text-emerald-400 transition-colors leading-snug mb-3">
+            한국·중국·일본 넘나드는 다국적 스트리밍… 멜론 "K-POP 국경 없는 다변화 진행"
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            특정 국가에 국한되지 않고 다국적 멤버 구성과 다언어 곡 발매, 현지화 그룹 론칭으로 글로벌 팝 시장의 문법을 다시 쓰고 있습니다.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-400"></i> 다국적 차트 확장</span>
+          <span class="text-emerald-400 font-semibold">Focus &rarr;</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 2. 위키백과(Wikipedia) 심층 아카이브 섹션 -->
+  <section id="wiki" class="py-20 max-w-7xl mx-auto px-6 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-semibold text-brand-cyan mb-3">
+        <i data-lucide="library" class="w-3.5 h-3.5"></i>
+        <span>한국어 위키백과(Wikipedia) 기반 학술·역사적 고찰</span>
+      </div>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+        K-POP의 본질과 음악 산업적 구조
+      </h2>
+      <p class="mt-4 text-slate-400 text-sm sm:text-base">
+        ‘가요(歌謠)’에서 출발해 서구권 비트와 스칸디나비아 멜로디, 아시아의 퍼포먼스가 결합된 국제화된 음악
+      </p>
+    </div>
+
+    <!-- 위키 요약 카드 4개 구성 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      
+      <!-- 위키 항목 1: 명칭의 유래와 정의 -->
+      <div class="glass-card rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center text-brand-pink">
+            <i data-lucide="hash" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-mono">DEFINITION & ETYMOLOGY</span>
+            <h3 class="text-xl font-bold text-white">명칭의 정의와 외연의 확장</h3>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+          영미권의 대중음악을 <strong>‘Pop’</strong>이라 부르듯 대한민국(Korea)의 이니셜 <strong>‘K’</strong>를 붙여 탄생한 명칭입니다. 
+          과거 한국 대중가요 전체를 아우르던 ‘가요’ 개념에서 시작하여, 2000년대 중반 이후에는 정교한 트레이닝 시스템을 거친 아이돌 그룹의 댄스·일렉트로닉·힙합 융합 음악을 대표하는 고유명사로 정착했습니다.
+        </p>
+        <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-300 border border-white/5">
+          <span class="text-brand-pink font-semibold">위키백과 주석:</span> "서구 언론(BBC 등)은 K-pop을 '매력적인 비주얼과 눈을 사로잡는 안무, 캐치(Catchy)한 멜로디를 구사하는 고도로 프로듀싱된 팝 아트'로 정의함"
+        </div>
+      </div>
+
+      <!-- 위키 항목 2: 국제화된 음악과 글로벌 협업 시스템 -->
+      <div class="glass-card rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-brand-cyan">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-mono">GLOBAL PRODUCTION</span>
+            <h3 class="text-xl font-bold text-white">국제화된 사운드와 송캠프(Song Camp)</h3>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+          K-POP의 사운드는 <strong>'미국의 비트 + 스칸디나비아(노르웨이·스웨덴) 작곡진의 멜로디 + 한국어/영어 혼합 가사'</strong>가 화학적으로 융합된 글로벌 산물입니다. 
+          월아이엠, 션 가렛, 칸예 웨스트, 스눕독 등 세계적인 프로듀서 및 아티스트들과의 끊임없는 협업으로 장르의 한계를 해체해 왔습니다.
+        </p>
+        <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-300 border border-white/5">
+          <span class="text-brand-cyan font-semibold">월스트리트저널(WSJ) 인용:</span> "한국 기획사들은 서구의 힙합·트랩 비트에 북유럽 특유의 감각적인 탑라인 멜로디를 적극 도입해 가장 글로벌한 팝을 완성했다."
+        </div>
+      </div>
+
+      <!-- 위키 항목 3: 음반 시장의 쇠퇴와 엑소·BTS의 밀리언셀러 신화 -->
+      <div class="glass-card rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
+            <i data-lucide="disc" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-mono">ALBUM INDUSTRY HISTORY</span>
+            <h3 class="text-xl font-bold text-white">디지털 전환기 극복 & 피지컬 음반 르네상스</h3>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+          90년대 김건모, 신승훈 등의 200만 장 시대 이후 디지털 음원 시장 확대로 음반 시장이 급격히 위축되었습니다. 
+          그러나 2013년 <strong>EXO(엑소)</strong>가 12년 만에 밀리언셀러를 부활시켰고, <strong>BTS(방탄소년단)</strong>와 <strong>세븐틴</strong>이 단일 앨범 400~500만 장 이상의 대기록을 세우며 피지컬 앨범을 소장용 굿즈이자 예술품으로 재탄생시켰습니다.
+        </p>
+        <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-300 border border-white/5">
+          <span class="text-purple-400 font-semibold">산업 통계:</span> 세븐틴 'SEVENTEENTH HEAVEN' 컴백 4일 만에 462만 장 돌파 등 세계 유일무이한 실물 음반 성장 기록
+        </div>
+      </div>
+
+      <!-- 위키 항목 4: 유튜브 1억 뷰 시대와 글로벌 플랫폼 혁신 -->
+      <div class="glass-card rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i data-lucide="video" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-mono">YOUTUBE & VISUAL ART</span>
+            <h3 class="text-xl font-bold text-white">유튜브 1억 뷰 돌파와 직캠 문화</h3>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+          소녀시대의 <span class="italic text-white">"Gee"</span>가 걸그룹 최초로 유튜브 1억 뷰를 달성하고, 2012년 싸이(PSY)의 <span class="italic text-white">"강남스타일"</span>이 전 세계 최초 10억~20억 뷰를 돌파하며 플랫폼 패러다임을 바꿨습니다.
+          이후 솔로 아티스트(G-DRAGON, 태양, 아이유, 제니, 태연 등)와 그룹들의 뮤직비디오는 전 세계 Z세대의 필수 시청 콘텐츠가 되었습니다.
+        </p>
+        <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-300 border border-white/5">
+          <span class="text-emerald-400 font-semibold">미디어 혁신:</span> 방송사 고화질 '직캠(Fancam)'과 연습실 안무 영상(Dance Practice)이 공식 글로벌 콘텐츠로 수출
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 위키백과 원문 출처 배너 -->
+    <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <i data-lucide="external-link" class="w-4 h-4 text-brand-cyan"></i>
+        <span>본 섹션은 <strong>한국어 위키백과 &lt;K-pop&gt; 표제어 문서</strong>의 역사, 통계 및 연구 내용을 학술적으로 정리·인용하였습니다.</span>
+      </div>
+      <a href="https://ko.wikipedia.org/wiki/K-pop" target="_blank" rel="noopener noreferrer" class="text-brand-pink hover:underline font-semibold flex items-center gap-1">
+        위키백과 원문 바로가기 &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- 세대별 변천사 타임라인 -->
+  <section id="generations" class="py-20 max-w-7xl mx-auto px-6 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-brand-pink mb-3">Chronology & Heritage</h2>
+      <p class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">세대별로 보는 K-POP의 진화</p>
+      <p class="mt-4 text-slate-400 text-sm sm:text-base">1세대 태동기부터 5세대 글로벌 스탠다드까지 이어진 혁신과 성장</p>
+    </div>
+
+    <div class="space-y-6">
+      <!-- 1세대 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-pink-500">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-pink-400 tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> 1990년대 후반 ~ 2000년대 초
+          </div>
+          <h3 class="font-bold text-2xl text-white">1세대 : 체계적인 아이돌 기획사 시스템의 태동</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            서태지와 아이들의 충격적 등장 이후 SM, DSP, JYP, YG 등 엔터테인먼트의 트레이닝-프로듀싱 시스템이 체계화되며 팬덤 문화와 아시아 한류의 첫 발을 뗐습니다.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:justify-end">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">서태지와 아이들</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">H.O.T.</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">S.E.S.</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">젝스키스</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">god</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">신화</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">보아(BoA)</span>
+        </div>
+      </div>
+
+      <!-- 2세대 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-purple-500">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-purple-400 tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> 2000년대 중반 ~ 2010년대 초
+          </div>
+          <h3 class="font-bold text-2xl text-white">2세대 : 디지털 미디어의 확산과 후크송 붐</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            유튜브와 음원 차트를 통해 세계로 번져나간 골든에라. 원더걸스의 빌보드 핫 100 최초 진입(76위), 소녀시대 오리콘 1위, 그리고 싸이 '강남스타일'의 7주 연속 빌보드 2위 신드롬이 이어졌습니다.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:justify-end">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">동방신기</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">빅뱅</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">소녀시대</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">원더걸스</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">2NE1</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">싸이(PSY)</span>
+        </div>
+      </div>
+
+      <!-- 3세대 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-cyan-500">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-cyan-400 tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 2010년대 중반 ~ 2019년
+          </div>
+          <h3 class="font-bold text-2xl text-white">3세대 : 전 세계 메인스트림 팝 시장 정복</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            엑소의 12년 만의 밀리언셀러 재림, 방탄소년단(BTS)의 빌보드 핫 100 1위 및 스타디움 투어, 블랙핑크의 코첼라 헤드라이너 등 서구 주류 음악계의 핵심 장르로 당당히 자리매김했습니다.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:justify-end">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">BTS</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">BLACKPINK</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">TWICE</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">EXO</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">세븐틴</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">아이유</span>
+        </div>
+      </div>
+
+      <!-- 4세대 & 5세대 -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-brand-pink">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-pink tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-pink"></span> 2020년 ~ 현재 (4세대 & 5세대)
+          </div>
+          <h3 class="font-bold text-2xl text-white">4·5세대 : 숏폼 미디어, 이지리스닝 & 무경계성</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            틱톡·릴스 등 챌린지 중심 바이럴, 메타버스와 AI 가상 아이돌, UK 게러지·플러그앤비·하이퍼팝 등 세분화된 음악성으로 국경과 언어의 장벽을 완전히 무너뜨리고 있습니다.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:justify-end">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">NewJeans</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">aespa</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">IVE</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">Stray Kids</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">ENHYPEN</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">RIIZE</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">ILLIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 인터랙티브 큐레이션 섹션 -->
+  <section id="curation" class="py-20 max-w-5xl mx-auto px-6">
+    <div class="relative rounded-3xl p-8 sm:p-14 overflow-hidden border border-white/10 bg-gradient-to-br from-brand-card via-purple-950/20 to-brand-card text-center shadow-2xl">
+      <!-- 배경 글로우 데코 -->
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-pink/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-xl mx-auto">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-brand-pink to-brand-purple flex items-center justify-center text-white mb-6 shadow-lg shadow-brand-pink/30">
+          <i data-lucide="headphones" class="w-7 h-7"></i>
+        </div>
+
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-3">
+          당신을 위한 K-POP 추천곡
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mb-8">
+          시대와 장르를 넘나드는 대표 명곡 중 오늘의 트랙을 랜덤으로 추천받아 보세요!
+        </p>
+
+        <!-- 추천 버튼 -->
+        <button 
+          id="pick-btn"
+          onclick="pickRandomSong()"
+          class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-brand-pink to-brand-purple text-white shadow-lg shadow-brand-pink/30 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+        >
+          <i data-lucide="shuffle" class="w-4 h-4"></i>
+          <span id="btn-label">오늘의 추천곡 뽑기</span>
+        </button>
+
+        <!-- 결과 카드 디스플레이 -->
+        <div id="result-box" class="mt-8 hidden animate-fade-in">
+          <div class="inline-block p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+            <div class="text-xs uppercase tracking-wider text-brand-cyan font-semibold mb-1">Recommended Track</div>
+            <div id="result-title" class="font-display font-black text-2xl text-white"></div>
+            <div id="result-artist" class="text-slate-300 font-medium text-sm mt-1"></div>
+            <div id="result-genre" class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-brand-pink/20 text-brand-pink border border-brand-pink/30"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-white/5 py-12 text-center text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="flag_kr.svg" alt="태극기" class="w-6 h-4 rounded-sm border border-white/20" />
+        <span class="font-display font-bold text-slate-300 text-sm">K·POP WORLD</span>
+      </div>
+      <div>
+        데이터 출처: 한국어 위키백과 & 최신 문화 예술 언론 보도 • Tailwind CSS 제작
+      </div>
+      <div>
+        © 2026 K-POP World. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 아이콘 초기화
+    lucide.createIcons();
+
+    // 추천곡 리스트 데이터 (역대 명곡 및 최신 트렌드 반영)
+    const songs = [
+      { title: "Supernova", artist: "aespa", genre: "Hyperpop / Dance" },
+      { title: "Hype Boy", artist: "NewJeans", genre: "R&B / 90s Pop" },
+      { title: "Dynamite", artist: "BTS", genre: "Disco Pop" },
+      { title: "How You Like That", artist: "BLACKPINK", genre: "EDM / Trap" },
+      { title: "Love Dive", artist: "IVE", genre: "Dark Pop" },
+      { title: "Maniac", artist: "Stray Kids", genre: "Bass House / Hip-hop" },
+      { title: "Get A Guitar", artist: "RIIZE", genre: "Funk Pop" },
+      { title: "Feel Special", artist: "TWICE", genre: "Synth Pop" },
+      { title: "Seven (feat. Latto)", artist: "정국 (Jung Kook)", genre: "UK Garage" },
+      { title: "Magnetic", artist: "ILLIT", genre: "Pluggnb / Pop" },
+      { title: "강남스타일 (Gangnam Style)", artist: "싸이 (PSY)", genre: "Electro House" },
+      { title: "Gee", artist: "소녀시대 (Girls' Generation)", genre: "Bubblegum Pop" }
+    ];
+
+    function pickRandomSong() {
+      const resultBox = document.getElementById("result-box");
+      const titleEl = document.getElementById("result-title");
+      const artistEl = document.getElementById("result-artist");
+      const genreEl = document.getElementById("result-genre");
+      const btnLabel = document.getElementById("btn-label");
+
+      // 랜덤 선택
+      const randomIndex = Math.floor(Math.random() * songs.length);
+      const song = songs[randomIndex];
+
+      titleEl.textContent = `"${song.title}"`;
+      artistEl.textContent = song.artist;
+      genreEl.textContent = song.genre;
+
+      resultBox.classList.remove("hidden");
+      btnLabel.textContent = "다른 곡 추천받기";
+      
+      // lucide 아이콘 재렌더링
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
